@@ -21,12 +21,16 @@
       <img src="icons/icon-64.png" alt="" width="34" height="34">
       <div><h1>الإذاعات العربية</h1><small id="count"></small></div>
     </div>
+    <div class="modes" id="modes" role="tablist">
+      <button data-mode="radio" class="on" role="tab">📻 راديو</button>
+      <button data-mode="tv" role="tab">📺 تلفزيون</button>
+    </div>
     <input id="q" class="search" type="search" placeholder="ابحث باسم المحطة أو الدولة…" autocomplete="off" enterkeyhint="search">
   </div>
   <nav class="tabs" id="tabs">
     <button data-view="all" class="on">الكل</button>
     <button data-view="fav">★ المفضلة</button>
-    <button data-view="recent">🕘 استمعت مؤخراً</button>
+    <button data-view="recent" id="recentTab">🕘 استمعت مؤخراً</button>
   </nav>
   <div class="chips" id="cats"></div>
   <button class="country-toggle" id="countryToggle" aria-expanded="false"><span id="countryLabel">🌍 كل الدول</span> ▾</button>
@@ -34,6 +38,20 @@
 </header>
 
 <main>
+  <section class="tv" id="tv" hidden>
+    <div class="tv-frame"><div id="ytplayer"></div>
+      <div class="tv-msg" id="tvMsg" hidden><p id="tvMsgText"></p><a class="pill accent" id="tvMsgLink" target="_blank" rel="noopener">▶ مشاهدة في YouTube</a></div>
+    </div>
+    <div class="tv-bar">
+      <div class="np"><div class="logo" id="tvLogo"></div>
+        <div class="meta"><div class="name" id="tvName"></div><div class="sub" id="tvSub"></div></div></div>
+      <div class="tv-actions">
+        <button class="pill" id="tvFav" aria-label="إضافة للمفضلة">☆</button>
+        <a class="pill" id="tvYT" target="_blank" rel="noopener" aria-label="فتح في YouTube">YouTube ↗</a>
+        <button class="pill" id="tvClose" aria-label="إغلاق المشغّل">✕</button>
+      </div>
+    </div>
+  </section>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden></p>
 </main>
@@ -53,6 +71,7 @@
   </div>
   <div class="extras">
     <button class="pill" id="favBtn" aria-label="إضافة للمفضلة">☆</button>
+    <button class="pill" id="schedBtn" aria-label="جدولة التشغيل">⏰ <span id="schedLabel">جدولة</span></button>
     <button class="pill" id="sleepBtn" aria-label="مؤقت النوم">🌙 <span id="sleepLabel">مؤقت</span></button>
     <label class="vol">🔈<input id="vol" type="range" min="0" max="1" step="0.05" value="0.8" aria-label="مستوى الصوت"></label>
   </div>
@@ -66,6 +85,22 @@
       <button data-min="60">ساعة</button><button data-min="90">ساعة ونصف</button>
       <button data-min="0" class="off">إلغاء المؤقت</button>
     </div>
+  </div>
+</div>
+
+<div class="sheet" id="schedSheet" hidden>
+  <div class="sheet-body sched">
+    <h3>⏰ جدولة التشغيل</h3>
+    <p class="sched-station">المحطة: <b id="schedStation">—</b></p>
+    <div class="sched-row">
+      <label>يبدأ<input type="time" id="schedStart" value="03:00" required></label>
+      <label>ينتهي<input type="time" id="schedEnd" value="04:00" required></label>
+    </div>
+    <label class="sched-daily"><input type="checkbox" id="schedDaily" checked> يتكرر كل يوم</label>
+    <button class="pill accent sched-save" id="schedSave">حفظ الجدولة</button>
+    <p class="sched-hint" id="schedHint"></p>
+    <h4 id="schedListTitle">الجداول المحفوظة</h4>
+    <div id="schedList"></div>
   </div>
 </div>
 
